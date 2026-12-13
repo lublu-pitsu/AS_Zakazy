@@ -1,0 +1,8 @@
+{
+  "name": "@orders/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@orders/shared": "0.1.0", "react": "19.1.0", "react-native": "0.81.5" },
+  "scripts": { "build": "tsc -b" }
+}
