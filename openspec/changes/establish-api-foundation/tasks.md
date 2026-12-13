@@ -1,18 +1,18 @@
 # Tasks: Establish the API foundation
 
-Status legend: `[ ]` planned, `[x]` completed with evidence. Every task is currently planned.
+Status legend: `[ ]` planned, `[x]` completed with evidence. Completion evidence is recorded in the per-task agent logs under .ai-log/.
 
 ## TASK-001 — Repository and module foundation
 
-- [ ] Read the source requirements, architecture, applicable ADRs, and project policies.
-- [ ] Prepare an impact analysis covering packages, interfaces, anticipated files, checks, ADRs, policies, and neighboring components.
-- [ ] Propose a plan; wait for explicit student approval before changes.
-- [ ] Agent establishes server, web, mobile, and shared TypeScript packages and one-command build configuration.
-- [ ] Agent creates the architecture-listed server module directories and declared interfaces; no application logic or database integration.
-- [ ] Agent runs the clean-checkout build and package-boundary checks; record actual commands and outcomes.
-- [ ] Run policy-check against the changed files and record findings.
-- [ ] Obtain independent code review; record each finding and the student's disposition.
-- [ ] Commit with a message identifying TASK-001; merge only after acceptance criteria pass.
+- [x] Read the source requirements, architecture, applicable ADRs, and project policies.
+- [x] Prepare an impact analysis covering packages, interfaces, anticipated files, checks, ADRs, policies, and neighboring components.
+- [x] Propose a plan; wait for explicit student approval before changes.
+- [x] Agent establishes server, web, mobile, and shared TypeScript packages and one-command build configuration.
+- [x] Agent creates the architecture-listed server module directories and declared interfaces; no application logic or database integration.
+- [x] Agent runs the clean-checkout build and package-boundary checks; record actual commands and outcomes.
+- [x] Run policy-check against the changed files and record findings.
+- [x] Obtain independent code review; record each finding and the student's disposition.
+- [x] Commit with a message identifying TASK-001; merge only after acceptance criteria pass.
 
 Acceptance criteria from Lab 3:
 
@@ -40,3 +40,4 @@ Acceptance criteria from Lab 3:
 ## Dependency and end-to-end scenario
 
 `TASK-001 → TASK-003`. TASK-001 provides the server workspace and API module boundary on which TASK-003 builds. The observable scenario begins with a client calling the health route and receiving 200; a malformed API request yields 400 with invalid-field details, while route/OpenAPI drift is rejected by the check. The scenario is only a target for later agent implementation and verification, not a result already achieved.
+
