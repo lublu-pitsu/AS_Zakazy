@@ -1,13 +1,36 @@
-# Orders system scaffold
+# АС «Заказы» — лабораторная работа № 4
 
-A TypeScript project structure for the modular monolith, with separate `server`, `web`, `mobile`, and `shared` packages.
+Рабочий срез варианта 11. По отчётам ЛР1–ЛР3 воссозданы каркас модульного монолита и границы семи серверных модулей. Сквозной сценарий использует две карточки из ЛР3, TASK001 → TASK003. TASK003 добавляет работающий HTTP-сервер с маршрутом проверки состояния и проверкой OpenAPI.
 
-## Build and checks
+## Запуск
 
-- Run `npm install` once at the repository root.
-- `npm run build` compiles the four TypeScript packages in project-reference order.
-- `npm run check` checks the module/client dependency boundaries, then performs a clean build.
+Нужны Node.js 24 LTS и npm 10 или новее. Для первоначальной установки нужен доступ к реестру npm. Выполняйте команды из распакованного каталога `AS_Zakazy_LR4`.
 
-The mobile package is pinned to React Native 0.81.5 and React 19.1.0. Its build compiles TypeScript only; it does not produce an Android APK/AAB or iOS archive, which require native platform toolchains and are outside this scaffold's build criterion.
+```powershell
+npm ci
+npm run check
+npm start
+```
 
-The seven server module folders declare the architecture interfaces. They contain no application behavior or persistence implementation.
+Сервер использует локальный адрес `127.0.0.1:3000`. В другом терминале выполните запросы.
+
+```powershell
+curl.exe -i http://127.0.0.1:3000/health
+curl.exe -i "http://127.0.0.1:3000/health?verbose=perhaps"
+```
+
+Первый запрос возвращает HTTP 200 и `{"status":"ok"}`. Второй возвращает HTTP 400. В `error.fields` указан `verbose`. Остановить сервер можно сочетанием Ctrl+C.
+
+На системах, где curl доступен под именем `curl`, используйте его вместо `curl.exe`. PostgreSQL, переменные с секретами и ключи внешних сервисов для запуска не нужны.
+
+## Проверки и история
+
+- `npm run build` собирает четыре пакета TypeScript в порядке проектных зависимостей.
+- `npm run check` проверяет границы пакетов, чистую сборку и поведение API.
+- `npm test` выполняет интеграционные HTTP-тесты и проверку соответствия зарегистрированных маршрутов OpenAPI.
+- `git log --graph --oneline --all` показывает локальные коммиты и ветки двух задач.
+- `npx --yes @fission-ai/openspec@2.4.1 validate establish-api-foundation --strict` проверяет артефакты OpenSpec. Скачивание CLI с npm требуется только для проверки OpenSpec.
+
+[Журнал TASK-001](.ai-log/TASK-001.md) · [Журнал TASK-003](.ai-log/TASK-003.md) · [Проектные материалы](docs/traceability.md) · [Источники и границы восстановления](docs/source-analysis.md)
+
+Веб- и мобильный пакеты компилируются как заготовки. Сборка не выпускает приложения для устройств. Тестовые запросы идут по локальному HTTP. Требование HTTPS для развёртывания сохранено в проектной документации.
