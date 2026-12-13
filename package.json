@@ -5,7 +5,9 @@
   "scripts": {
     "build": "tsc -b",
     "check:boundaries": "node scripts/check-boundaries.mjs",
-    "check": "npm run check:boundaries && tsc -b --clean && tsc -b"
+    "check": "npm run check:boundaries && tsc -b --clean && npm test",
+    "test": "npm run build && node --test",
+    "start": "npm run build && node packages/server/dist/http/start.js"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
@@ -16,5 +18,8 @@
     "react-native": "0.81.5",
     "typescript": "5.9.3"
   },
-  "engines": { "node": ">=20.19.4", "npm": ">=10" }
+  "engines": {
+    "node": ">=20.19.4",
+    "npm": ">=10"
+  }
 }

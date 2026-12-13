@@ -22,14 +22,14 @@ Acceptance criteria from Lab 3:
 
 ## TASK-003 — REST API skeleton and OpenAPI
 
-- [ ] Start only after TASK-001 is accepted and merged (or otherwise available through the selected Git workflow).
-- [ ] Read the source requirements, architecture, ADR-004, and policies PР01/PР03.
-- [ ] Prepare an impact analysis and proposed plan; wait for explicit student approval.
-- [ ] Agent implements common request handling, request-shape validation, unified error handling, health route, and route/OpenAPI consistency check.
-- [ ] Agent runs build, targeted API behavior checks, route/OpenAPI consistency check, and available static checks; preserve failures and fixes.
-- [ ] Run policy-check; verify route descriptions change together with routes.
-- [ ] Obtain independent code review; document accepted/rejected findings and any follow-up.
-- [ ] Commit with a message identifying TASK-003; merge only after acceptance criteria pass.
+- [x] Start only after TASK-001 is accepted and merged (or otherwise available through the selected Git workflow).
+- [x] Read the source requirements, architecture, ADR-004, and policies PР01/PР03.
+- [x] Prepare an impact analysis and proposed plan; wait for explicit student approval.
+- [x] Agent implements common request handling, request-shape validation, unified error handling, health route, and route/OpenAPI consistency check.
+- [x] Agent runs build, targeted API behavior checks, route/OpenAPI consistency check, and available static checks; preserve failures and fixes.
+- [x] Run policy-check; verify route descriptions change together with routes.
+- [x] Obtain independent code review; document accepted/rejected findings and any follow-up.
+- [x] Commit with a message identifying TASK-003; merge only after acceptance criteria pass.
 
 Acceptance criteria from Lab 3:
 
@@ -39,5 +39,4 @@ Acceptance criteria from Lab 3:
 
 ## Dependency and end-to-end scenario
 
-`TASK-001 → TASK-003`. TASK-001 provides the server workspace and API module boundary on which TASK-003 builds. The observable scenario begins with a client calling the health route and receiving 200; a malformed API request yields 400 with invalid-field details, while route/OpenAPI drift is rejected by the check. The scenario is only a target for later agent implementation and verification, not a result already achieved.
-
+`TASK-001 → TASK-003`. TASK-001 provides the server workspace and API module boundary on which TASK-003 builds. The observable scenario begins with a client calling the health route and receiving 200; a malformed API request yields 400 with invalid-field details, while route/OpenAPI drift is rejected by the check. The implementation, live responses, and contract checks are recorded in .ai-log/TASK-003.md.

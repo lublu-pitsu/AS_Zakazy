@@ -1,0 +1,127 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orders API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Check server health",
+        "operationId": "getHealth",
+        "parameters": [
+          {
+            "name": "verbose",
+            "in": "query",
+            "required": false,
+            "description": "Omit or set to false for a compact response; true includes a server timestamp. Only one true or false value is accepted.",
+            "schema": { "type": "boolean" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": ["status"],
+                      "properties": { "status": { "const": "ok" } },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": ["status", "timestamp"],
+                      "properties": {
+                        "status": { "const": "ok" },
+                        "timestamp": { "type": "string", "format": "date-time" }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query format or unsupported query field",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["error"],
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "required": ["code", "message", "fields"],
+                      "properties": {
+                        "code": { "const": "INVALID_REQUEST" },
+                        "message": { "const": "Request format is invalid" },
+                        "fields": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No route matches the request path",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "405": {
+            "description": "The method is not allowed for this path; the Allow header lists supported methods",
+            "headers": {
+              "Allow": {
+                "schema": { "type": "string" },
+                "description": "Comma-separated supported methods"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error without internal details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "fields"],
+            "properties": {
+              "code": { "enum": ["NOT_FOUND", "METHOD_NOT_ALLOWED", "INTERNAL_ERROR"] },
+              "message": { "type": "string" },
+              "fields": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

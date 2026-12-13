@@ -1,6 +1,6 @@
 # Traceability: Lab 3 cards to OpenSpec plan
 
-All rows below describe planned work. No implementation evidence, approvals, checks, review findings, commits, or merges are recorded.
+The plan is preserved below. The implementation and verification records follow the table.
 
 | Lab 3 card | Requirement / architecture references | Planned OpenSpec artifacts | Planned branch / commit convention | Acceptance evidence to collect later |
 |---|---|---|---|---|
@@ -16,6 +16,9 @@ TASK-001 (repository, packages, server module boundaries)
 
 TASK-001 provides the server workspace and API module boundary required for TASK-003. TASK-003 does not depend on TASK-002, and database connection/migrations remain out of this selected scenario.
 
-## Evidence ledger template
+## Implementation and verification records
 
-For each task, add dated links or repository references only when the evidence exists: approved plan, agent log, changed files, actual check output, independent review, disposition of findings, commit, and merge. Do not convert a planned step into a completed claim.
+| Original Lab 3 ID | Repository branch | Implementation commit | Evidence |
+|---|---|---|---|
+| TASK001 | feature/TASK-001 | 7472c24 | [Agent log](../.ai-log/TASK-001.md). Clean source build and boundary check. |
+| TASK003 | feature/TASK-003 | ef5021d | [Agent log](../.ai-log/TASK-003.md). Live 200 and 400 responses, three contract tests, four HTTP tests. |
